@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire a DevRel — candidate controls</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141414;background:#faf7f6;-webkit-font-smoothing:antialiased}
+a{color:#d6232a}a:hover{color:#b01c22}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.navlink{color:#141414;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}.navlink:hover{color:#d6232a}
+.navlink.on{border-bottom-color:#d6232a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;box-sizing:border-box;cursor:pointer;border:2px solid transparent;font-family:Inter,sans-serif}
+.btn-red{background:#d6232a;color:#ffffff;border-color:#d6232a}.btn-red:hover{background:#b01c22;border-color:#b01c22;color:#ffffff}
+.btn-dark{background:#141414;color:#ffffff;border-color:#141414}.btn-dark:hover{background:#2a2826;border-color:#2a2826}
+.btn-outline{background:#ffffff;color:#141414;border-color:#cfcac7}.btn-outline:hover{border-color:#141414}
+.btn-danger{background:#ffffff;color:#d6232a;border-color:#f6c2c4}.btn-danger:hover{border-color:#d6232a;background:#fdecec}
+.pill{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #e6e3e1;font-size:12px;font-weight:500;color:#141414;background:#ffffff;white-space:nowrap}
+.pill-red{background:#fdecec;border-color:#f6c2c4;color:#b01c22}
+.pill-dark{background:#141414;border-color:#141414;color:#ffffff}
+.pill-grey{color:#5c5a58}
+.av-tint{background:#fdecec;color:#b01c22}
+.av-dark{background:#141414;color:#ffffff}
+.panel{background:#ffffff;border:1px solid #e6e3e1;border-radius:12px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px}
+.toggle{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #e6e3e1;flex-wrap:wrap}
+.toggle:last-child{border-bottom:none}
+.sw{width:52px;height:30px;border-radius:999px;border:none;position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.sw span{position:absolute;top:3px;width:24px;height:24px;border-radius:50%;background:#ffffff;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.sw.off{background:#cfcac7}.sw.off span{left:3px}
+.sw.on{background:#d6232a}.sw.on span{left:25px}
+.req{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #e6e3e1;border-radius:10px;background:#ffffff}
+.layout{display:grid;grid-template-columns:minmax(0, 1fr) 380px;gap:24px;align-items:start}
+@media (max-width: 960px){.layout{grid-template-columns:repeat(1, minmax(0, 1fr))}.hide-m{display:none}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;min-height:100%">
+
+  <header style="border-bottom:1px solid #e6e3e1;background:#ffffff">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;height:72px">
+      <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap">
+        <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414">
+          <span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#d6232a;position:relative"><span style="position:absolute;left:8px;top:8px;width:12px;height:12px;background:#ffffff;border-radius:2px"></span></span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em">hire a devrel</span>
+        </a>
+        <nav style="display:flex;align-items:center;gap:24px">
+          <a class="navlink on" href="CandidateDashboard.dc.html">My profile</a>
+          <a class="navlink" href="Apply.dc.html">Edit application</a>
+        </nav>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span class="hide-m" style="font-size:14px;color:#5c5a58">Signed in by magic link</span>
+        <span style="width:36px;height:36px;border-radius:50%;background:#fdecec;color:#b01c22;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;font-family:'Space Grotesk',sans-serif">PN</span>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding:40px 0 80px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="mono" style="color:#d6232a">Your profile</span>
+          <h1 style="margin:0;font-size:40px;line-height:1.05">Hi Priya</h1>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="{{statusCls}}">{{statusLabel}}</span>
+            <span style="font-size:14px;color:#5c5a58">{{statusHint}}</span>
+          </div>
+        </div>
+        <a class="btn btn-outline" href="Profile.dc.html">See what companies see</a>
+      </div>
+
+      <div class="layout">
+        <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+
+          <!-- Intro requests -->
+          <section class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <h2 style="margin:0;font-size:22px">Intro requests</h2>
+              <span style="font-size:14px;color:#5c5a58">Both sides have to say yes. Your email is only shared when you accept.</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{requests}}" as="r" hint-placeholder-count="3">
+                <div class="req">
+                  <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+                    <div style="display:flex;gap:12px;align-items:center">
+                      <span style="width:40px;height:40px;border-radius:8px;background:#141414;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">{{r.co}}</span>
+                      <div style="display:flex;flex-direction:column;gap:2px">
+                        <strong style="font-size:15px">{{r.company}}</strong>
+                        <span style="font-size:13px;color:#5c5a58">{{r.role}}</span>
+                      </div>
+                    </div>
+                    <span class="{{r.statusCls}}">{{r.status}}</span>
+                  </div>
+                  <p style="margin:0;font-size:14px;line-height:1.55;color:#141414;padding:12px 14px;background:#faf7f6;border-radius:8px">“{{r.note}}”</p>
+                  <sc-if value="{{r.pending}}" hint-placeholder-val="{{ true }}">
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                      <button type="button" class="btn btn-red" onClick="{{r.accept}}">Accept intro</button>
+                      <button type="button" class="btn btn-outline" onClick="{{r.decline}}">Decline</button>
+                      <span style="font-size:13px;color:#5c5a58;margin-left:auto">Expires in {{r.days}} days</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{r.accepted}}" hint-placeholder-val="{{ false }}">
+                    <span style="font-size:13px;color:#5c5a58">Intro email sent to you both. Reply-all to get going.</span>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <!-- Visibility -->
+          <section class="panel">
+            <h2 style="margin:0;font-size:22px">Visibility</h2>
+            <div style="display:flex;flex-direction:column">
+              <div class="toggle">
+                <div style="display:flex;flex-direction:column;gap:3px;max-width:520px">
+                  <strong style="font-size:15px">Listed in the directory</strong>
+                  <span style="font-size:13px;color:#5c5a58;line-height:1.5">Turn off to pause. You stay approved, companies can't see you, open requests stay open.</span>
+                </div>
+                <button type="button" class="{{listedCls}}" onClick="{{toggleListed}}" aria-label="Toggle listed in the directory"><span></span></button>
+              </div>
+              <div class="toggle">
+                <div style="display:flex;flex-direction:column;gap:3px;max-width:520px">
+                  <strong style="font-size:15px">Anonymous mode</strong>
+                  <span style="font-size:13px;color:#5c5a58;line-height:1.5">Shows your initials, hides your current company and title. Your name is revealed only when you accept an intro.</span>
+                </div>
+                <button type="button" class="{{anonCls}}" onClick="{{toggleAnon}}" aria-label="Toggle anonymous mode"><span></span></button>
+              </div>
+              <div class="toggle">
+                <div style="display:flex;flex-direction:column;gap:3px;max-width:520px">
+                  <strong style="font-size:15px">Availability</strong>
+                  <span style="font-size:13px;color:#5c5a58;line-height:1.5">Shown on your card. Change it anytime.</span>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <sc-for list="{{avails}}" as="a" hint-placeholder-count="3"><button type="button" class="{{a.cls}}" onClick="{{a.pick}}" style="height:36px">{{a.label}}</button></sc-for>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside style="display:flex;flex-direction:column;gap:24px">
+          <section class="panel">
+            <span class="mono" style="color:#d6232a">Your card right now</span>
+            <div style="display:flex;gap:12px;align-items:center">
+              <span class="{{avatarCls}}" style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;flex-shrink:0">PN</span>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <strong style="font-size:15px">{{cardName}}</strong>
+                <span style="font-size:13px;color:#5c5a58">{{cardSub}}</span>
+              </div>
+            </div>
+            <span style="font-size:14px">Developer advocate, AI infra, 5 years</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="pill">SF in-person</span><span class="pill">Hybrid</span><span class="pill">Senior</span><span class="{{availCls}}">{{avail}}</span></div>
+            <a href="Apply.dc.html" style="font-size:14px;font-weight:500">Edit profile and links</a>
+          </section>
+
+          <section class="panel" style="gap:12px">
+            <span class="mono" style="color:#5c5a58">Activity</span>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;color:#5c5a58">
+              <span><strong style="color:#141414">Approved</strong> on Dec 1</span>
+              <span><strong style="color:#141414">2</strong> intro requests received</span>
+              <span><strong style="color:#141414">{{acceptedN}}</strong> accepted</span>
+            </div>
+          </section>
+
+          <section class="panel" style="border-color:#f6c2c4;gap:12px">
+            <strong style="font-size:15px">Delete profile</strong>
+            <span style="font-size:13px;color:#5c5a58;line-height:1.5">Removes you from the directory and the database. Open requests are cancelled. This can't be undone.</span>
+            <button type="button" class="btn btn-danger" style="align-self:flex-start">Delete my profile</button>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { listed: true, anon: false, avail: 'Actively looking', req: ['Pending', 'Accepted'] };
+  }
+  renderVals() {
+    const s = this.state;
+    const base = [
+      { co: 'AI', company: 'Acme Infra', role: 'Senior Developer Advocate · SF in-person · $180k to $240k', note: 'Loved your edge inference talk. We are building exactly that layer and need someone to own the developer story.', days: 6 },
+      { co: 'VD', company: 'Vectordb', role: 'Head of DevRel · Hybrid SF · $220k to $280k', note: 'Your Discord is the kind of community we want to build around our open-source core. Would love to talk.', days: 2 }
+    ];
+    const reqCls = (st) => 'pill ' + (st === 'Accepted' ? 'pill-dark' : st === 'Pending' ? 'pill-red' : 'pill-grey');
+    const setReq = (i, v) => { const n = s.req.slice(); n[i] = v; this.setState({ req: n }); };
+    const requests = base.map((r, i) => ({
+      ...r, status: s.req[i], statusCls: reqCls(s.req[i]),
+      pending: s.req[i] === 'Pending', accepted: s.req[i] === 'Accepted',
+      accept: () => setReq(i, 'Accepted'), decline: () => setReq(i, 'Declined')
+    }));
+    const availNames = ['Actively looking', 'Open to offers', 'Not right now'];
+    return {
+      requests,
+      acceptedN: s.req.filter((r) => r === 'Accepted').length,
+      statusCls: 'pill ' + (s.listed ? 'pill-dark' : 'pill-grey'),
+      statusLabel: s.listed ? 'Approved · listed' : 'Approved · paused',
+      statusHint: s.listed ? 'Approved companies can see your card.' : 'Hidden from the directory until you turn it back on.',
+      listedCls: 'sw ' + (s.listed ? 'on' : 'off'),
+      anonCls: 'sw ' + (s.anon ? 'on' : 'off'),
+      toggleListed: () => this.setState({ listed: !s.listed }),
+      toggleAnon: () => this.setState({ anon: !s.anon }),
+      avatarCls: s.anon ? 'av-dark' : 'av-tint',
+      cardName: s.anon ? 'P. N. (anonymous)' : 'Priya N.',
+      cardSub: s.anon ? 'Developer advocate · 5 yrs' : 'Senior developer advocate at [company]',
+      avail: s.avail,
+      availCls: 'pill ' + (s.avail === 'Actively looking' ? 'pill-red' : ''),
+      avails: availNames.map((a) => ({ label: a, cls: 'btn ' + (s.avail === a ? 'btn-dark' : 'btn-outline'), pick: () => this.setState({ avail: a }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
