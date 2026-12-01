@@ -28,7 +28,39 @@ A curated DevRel talent collective at [hireadevrel.com](https://hireadevrel.com)
 | 8 | Candidate controls: edit, pause, anonymous mode, availability, delete | `/me` |
 | 9 | Admin view of all intro requests with CSV export | `/curator/intros` |
 
-## Setup
+## Run it locally
+
+You need Node 20+ and Docker (for the local Supabase stack).
+
+```bash
+git clone https://github.com/lostviolinist/hireadevrel && cd hireadevrel
+npm install
+npx supabase start
+```
+
+`supabase start` runs Postgres, auth and a local inbox in Docker, applies `supabase/migrations/`, then loads `supabase/seed.sql` (one curator, three sample candidates, one approved company). It prints the local keys when it's up. Put them in `.env.local`:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key from supabase start>
+SUPABASE_SERVICE_ROLE_KEY=<service_role key from supabase start>
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+# Leave RESEND_API_KEY unset: outgoing emails are printed to the terminal instead.
+```
+
+Then:
+
+```bash
+npm run dev
+```
+
+- App: http://localhost:3000
+- Local inbox for magic links: http://localhost:54324
+- Database UI: http://localhost:54323
+
+To log in as the curator, change the email in `supabase/seed.sql` to yours before `supabase start` (or run `npx supabase db reset` after editing), then go to `/login`, enter that email, and open the link from the local inbox. Log in as `buyer@acme.example` to see the company side, or as `priya@example.test` for a candidate.
+
+## Setup (production)
 
 1. **Supabase.** Create a project. In the SQL editor, run `supabase/migrations/0001_init.sql`.
    Then add yourself as curator:
