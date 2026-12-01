@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire a DevRel — landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141414;background:#ffffff;-webkit-font-smoothing:antialiased}
+a{color:#d6232a}a:hover{color:#b01c22}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box;cursor:pointer;border:2px solid transparent}
+.btn-red{background:#d6232a;color:#ffffff;border-color:#d6232a}.btn-red:hover{background:#b01c22;border-color:#b01c22;color:#ffffff}
+.btn-outline{background:#ffffff;color:#141414;border-color:#141414}.btn-outline:hover{background:#141414;color:#ffffff}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.navlink{color:#141414;text-decoration:none;font-weight:500;font-size:15px}.navlink:hover{color:#d6232a}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.card{background:#ffffff;border:1px solid #e6e3e1;border-radius:12px;padding:28px;box-sizing:border-box}
+.steps{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px}
+.principles{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:20px}
+.hero-grid{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:48px;align-items:center}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid #e6e3e1;font-size:14px;font-weight:500;color:#141414;background:#ffffff}
+.pill-red{background:#fdecec;border-color:#f6c2c4;color:#b01c22}
+.footlink{color:#5c5a58;text-decoration:none;font-size:14px}.footlink:hover{color:#d6232a}
+@media (max-width: 900px){
+  .steps,.principles,.hero-grid{grid-template-columns:repeat(1, minmax(0, 1fr))}
+  .hide-m{display:none}
+}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;min-height:100%;background:#ffffff">
+
+  <!-- Nav -->
+  <header style="border-bottom:1px solid #e6e3e1;background:#ffffff">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;height:72px">
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414">
+        <span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#d6232a;position:relative"><span style="position:absolute;left:8px;top:8px;width:12px;height:12px;background:#ffffff;border-radius:2px"></span></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em">hire a devrel</span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+        <a class="navlink hide-m" href="#how">How it works</a>
+        <a class="navlink hide-m" href="CompanyAccess.dc.html">For companies</a>
+        <a class="navlink hide-m" href="CandidateDashboard.dc.html">Log in</a>
+        <a class="btn btn-red btn-sm" href="Apply.dc.html">Apply as DevRel</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section style="padding:96px 0 72px">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <span class="mono" style="color:#d6232a">Curated DevRel talent collective</span>
+          <h1 style="margin:0;font-size:64px;line-height:1.02;font-weight:700">The DevRels companies DM about, in one place.</h1>
+          <p style="margin:0;font-size:20px;line-height:1.5;color:#5c5a58;max-width:560px">A vetted list of developer relations people. Companies browse, filter by where they'll work, and request intros. Candidates say yes or no.</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:8px">
+            <a class="btn btn-red" href="Apply.dc.html">I'm DevRel, get discovered</a>
+            <a class="btn btn-outline" href="CompanyAccess.dc.html">I'm hiring DevRel</a>
+          </div>
+          <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-top:8px;color:#5c5a58;font-size:14px">
+            <span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#d6232a;display:inline-block"></span><strong style="color:#141414">{{profiles}}</strong> approved DevRels</span>
+            <span style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:#141414;display:inline-block"></span><strong style="color:#141414">{{companies}}</strong> hiring companies</span>
+          </div>
+        </div>
+
+        <!-- Hero visual: sample profile cards -->
+        <div style="display:flex;flex-direction:column;gap:14px;position:relative">
+          <div class="card" style="display:flex;gap:16px;align-items:flex-start;box-shadow:0 12px 32px rgba(20,20,20,0.08)">
+            <div style="width:52px;height:52px;border-radius:50%;background:#fdecec;color:#b01c22;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;flex-shrink:0">PN</div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+                <strong style="font-size:16px">Priya N.</strong>
+                <span class="pill pill-red" style="height:28px;font-size:12px">Actively looking</span>
+              </div>
+              <span style="color:#141414;font-size:15px">Developer advocate · AI infra · 5 yrs</span>
+              <div class="pills"><span class="pill" style="height:28px;font-size:12px">SF in-person</span><span class="pill" style="height:28px;font-size:12px">Hybrid</span><span class="pill" style="height:28px;font-size:12px">Senior</span></div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;gap:16px;align-items:flex-start;margin-left:40px">
+            <div style="width:52px;height:52px;border-radius:50%;background:#141414;color:#ffffff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;flex-shrink:0">MO</div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+                <strong style="font-size:16px">M. O. <span style="color:#5c5a58;font-weight:400;font-size:13px">(anonymous)</span></strong>
+                <span class="pill" style="height:28px;font-size:12px">Open to offers</span>
+              </div>
+              <span style="color:#141414;font-size:15px">DevRel engineer · databases · 8 yrs</span>
+              <div class="pills"><span class="pill" style="height:28px;font-size:12px">Remote only</span><span class="pill" style="height:28px;font-size:12px">Staff</span></div>
+            </div>
+          </div>
+          <div class="card" style="display:flex;gap:16px;align-items:flex-start;margin-left:80px">
+            <div style="width:52px;height:52px;border-radius:50%;background:#fdecec;color:#b01c22;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;flex-shrink:0">JT</div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+                <strong style="font-size:16px">Jordan T.</strong>
+                <span class="pill pill-red" style="height:28px;font-size:12px">Actively looking</span>
+              </div>
+              <span style="color:#141414;font-size:15px">Community lead · frontend · 4 yrs</span>
+              <div class="pills"><span class="pill" style="height:28px;font-size:12px">NYC in-person</span><span class="pill" style="height:28px;font-size:12px">Mid</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why now strip -->
+  <section style="background:#141414;color:#ffffff;padding:40px 0">
+    <div class="wrap" style="display:flex;gap:32px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <p style="margin:0;font-size:18px;line-height:1.5;max-width:720px">Companies want DevRel hires and DevRel people want new roles, but they can't find each other. Job boards only list jobs. This makes the referral network searchable.</p>
+      <span class="mono" style="color:#f6c2c4">Started from one tweet and ~200 DMs</span>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" style="padding:96px 0">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+        <span class="mono" style="color:#d6232a">How it works</span>
+        <h2 style="margin:0;font-size:40px;line-height:1.1">Three steps. A human in every one.</h2>
+      </div>
+      <div class="steps">
+        <div class="card" style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#d6232a;line-height:1">01</span>
+          <h3 style="margin:0;font-size:22px">Apply once</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">DevRels fill in one proof-of-work profile: talks, content, demos, communities run. Where you'll work is a required field, never a guess.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#d6232a;line-height:1">02</span>
+          <h3 style="margin:0;font-size:22px">Get approved</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">A curator reviews every profile and every company. No agencies, no tire-kickers, nothing listed without consent.</p>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:40px;color:#d6232a;line-height:1">03</span>
+          <h3 style="margin:0;font-size:22px">Accept intros</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">Companies request an intro with a role and a note. You accept or decline by email. One email introduces both sides.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location up front -->
+  <section style="background:#faf7f6;padding:80px 0;border-top:1px solid #e6e3e1;border-bottom:1px solid #e6e3e1">
+    <div class="wrap hero-grid">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="mono" style="color:#d6232a">Location up front</span>
+        <h2 style="margin:0;font-size:36px;line-height:1.15">Filter by where people will actually work.</h2>
+        <p style="margin:0;color:#5c5a58;font-size:17px;line-height:1.55;max-width:520px">Most candidates want remote. Some roles are SF in-person only. Every profile says which, so nobody wastes an intro.</p>
+      </div>
+      <div class="pills" style="gap:12px">
+        <span class="pill pill-red" style="height:48px;padding:0 20px;font-size:16px">SF in-person</span>
+        <span class="pill" style="height:48px;padding:0 20px;font-size:16px">NYC in-person</span>
+        <span class="pill" style="height:48px;padding:0 20px;font-size:16px">Hybrid</span>
+        <span class="pill" style="height:48px;padding:0 20px;font-size:16px">Remote only</span>
+        <span class="pill" style="height:48px;padding:0 20px;font-size:16px">Other city</span>
+        <span class="pill" style="height:48px;padding:0 20px;font-size:16px">Open to relocating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section style="padding:96px 0">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+        <span class="mono" style="color:#d6232a">Principles</span>
+        <h2 style="margin:0;font-size:40px;line-height:1.1">Built for the people on the list.</h2>
+      </div>
+      <div class="principles">
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #d6232a">
+          <h3 style="margin:0;font-size:18px">Curated, not open</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">A person approves every profile and every company.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #d6232a">
+          <h3 style="margin:0;font-size:18px">You control visibility</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">Anonymous mode, pause anytime, delete anytime. Intros need both sides to say yes.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #d6232a">
+          <h3 style="margin:0;font-size:18px">Proof of work over resumes</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">Talks, content, demos and communities run. At least three links.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:20px;border-top:2px solid #d6232a">
+          <h3 style="margin:0;font-size:18px">No contact details shown</h3>
+          <p style="margin:0;color:#5c5a58;line-height:1.55;font-size:15px">Emails are only shared inside an accepted intro. Never sold, never exported.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company CTA -->
+  <section style="background:#d6232a;color:#ffffff;padding:88px 0">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+        <span class="mono" style="color:#f6c2c4">For companies</span>
+        <h2 style="margin:0;font-size:40px;line-height:1.1;color:#ffffff">Hiring DevRel? Request access.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:#fde3e4">Tell us the role, location and pay range. Once approved, browse the directory and request intros. Free at launch.</p>
+      </div>
+      <a class="btn" href="CompanyAccess.dc.html" style="background:#ffffff;color:#d6232a;border-color:#ffffff;height:56px;padding:0 28px">Request company access</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="padding:40px 0;border-top:1px solid #e6e3e1">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="display:inline-block;width:20px;height:20px;border-radius:4px;background:#d6232a"></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px">hire a devrel</span>
+        <span style="color:#5c5a58;font-size:14px">· hireadevrel.com</span>
+      </div>
+      <nav style="display:flex;gap:24px;flex-wrap:wrap">
+        <a class="footlink" href="Apply.dc.html">Apply</a>
+        <a class="footlink" href="CompanyAccess.dc.html">For companies</a>
+        <a class="footlink" href="#">Privacy</a>
+        <a class="footlink" href="#">Terms</a>
+        <a class="footlink" href="https://x.com/henloitsjoyce">X</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"profiles":{"editor":"int","default":142,"section":"Live counts"},"companies":{"editor":"int","default":23,"section":"Live counts"},"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      profiles: this.props.profiles ?? 142,
+      companies: this.props.companies ?? 23
+    };
+  }
+}
+</script>
+</body>
+</html>

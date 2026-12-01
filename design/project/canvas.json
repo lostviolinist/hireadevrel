@@ -1,0 +1,35 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-01T18:30:00Z" },
+  "title": "Hire a DevRel",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Brand.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1100, "title": "Brand" },
+    "Main.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 2700, "title": "Landing page", "expand": "fill" },
+    "Apply.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 2500, "title": "Candidate application", "expand": "fill" },
+    "CompanyAccess.dc.html": { "x": 0, "y": 2820, "w": 1440, "h": 1700, "title": "Company access request", "expand": "fill" },
+    "Directory.dc.html": { "x": 1520, "y": 2820, "w": 1440, "h": 1700, "title": "Talent directory", "expand": "fill" },
+    "Profile.dc.html": { "x": 3040, "y": 2820, "w": 1440, "h": 1900, "title": "Profile + request intro", "expand": "fill" },
+    "ReviewQueue.dc.html": { "x": 0, "y": 4840, "w": 1440, "h": 1500, "title": "Curator review queue", "expand": "fill" },
+    "CandidateDashboard.dc.html": { "x": 1520, "y": 4840, "w": 1440, "h": 1300, "title": "Candidate controls", "expand": "fill" },
+    "AdminIntros.dc.html": { "x": 3040, "y": 4840, "w": 1440, "h": 1300, "title": "Admin: intro requests", "expand": "fill" }
+  },
+  "order": [
+    "Brand.dc.html",
+    "Main.dc.html",
+    "Apply.dc.html",
+    "CompanyAccess.dc.html",
+    "Directory.dc.html",
+    "Profile.dc.html",
+    "ReviewQueue.dc.html",
+    "CandidateDashboard.dc.html",
+    "AdminIntros.dc.html"
+  ],
+  "notes": {
+    "row1": { "x": 0, "y": -260, "text": "Hire a DevRel · brand and public pages", "kind": "title1", "maxW": 4480 },
+    "row2": { "x": 0, "y": 2560, "text": "Company side · gated directory", "kind": "title1", "maxW": 4480 },
+    "row3": { "x": 0, "y": 4580, "text": "Curator and candidate · admin", "kind": "title1", "maxW": 4480 }
+  },
+  "designSystems": []
+}
