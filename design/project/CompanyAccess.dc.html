@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire a DevRel — company access request</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141414;background:#ffffff;-webkit-font-smoothing:antialiased}
+a{color:#d6232a}a:hover{color:#b01c22}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box;cursor:pointer;border:2px solid transparent;font-family:Inter,sans-serif}
+.btn-red{background:#d6232a;color:#ffffff;border-color:#d6232a}.btn-red:hover{background:#b01c22;border-color:#b01c22;color:#ffffff}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.navlink{color:#141414;text-decoration:none;font-weight:500;font-size:15px}.navlink:hover{color:#d6232a}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.label{font-size:14px;font-weight:600;color:#141414}
+.hint{font-size:13px;color:#5c5a58;line-height:1.45}
+.input{height:48px;border:1px solid #cfcac7;border-radius:8px;padding:0 14px;font-size:15px;font-family:Inter,sans-serif;color:#141414;background:#ffffff;box-sizing:border-box;width:100%}
+.input:focus{outline:2px solid #d6232a;outline-offset:1px;border-color:#d6232a}
+textarea.input{height:auto;min-height:110px;padding:12px 14px;resize:vertical;line-height:1.5}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#141414 50%),linear-gradient(135deg,#141414 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.req{color:#d6232a}
+.section{display:flex;flex-direction:column;gap:24px;padding:36px;border:1px solid #e6e3e1;border-radius:12px;background:#ffffff}
+.two{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.check{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #cfcac7;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;background:#ffffff}
+.check input{width:16px;height:16px;accent-color:#d6232a;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0, 1fr) 360px;gap:40px;align-items:start}
+.side{display:flex;flex-direction:column;gap:20px;padding:28px;border-radius:12px;background:#141414;color:#ffffff}
+@media (max-width: 900px){.two{grid-template-columns:repeat(1, minmax(0, 1fr))}.layout{grid-template-columns:repeat(1, minmax(0, 1fr))}.hide-m{display:none}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;min-height:100%;background:#ffffff">
+
+  <header style="border-bottom:1px solid #e6e3e1;background:#ffffff">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;height:72px">
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414">
+        <span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#d6232a;position:relative"><span style="position:absolute;left:8px;top:8px;width:12px;height:12px;background:#ffffff;border-radius:2px"></span></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em">hire a devrel</span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:28px">
+        <a class="navlink hide-m" href="Apply.dc.html">For DevRels</a>
+        <a class="navlink" href="Directory.dc.html">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding:64px 0 96px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <span class="mono" style="color:#d6232a">Company access</span>
+        <h1 style="margin:0;font-size:48px;line-height:1.05">Hiring DevRel? Request access.</h1>
+        <p style="margin:0;color:#5c5a58;font-size:17px;line-height:1.55">Tell us about the role. A curator approves hiring companies with a real open DevRel role. Once you're in, browse the directory, filter by location, and request intros. Free at launch.</p>
+      </div>
+
+      <form class="layout" action="#" onSubmit="{{ submit }}">
+        <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+
+          <section class="section">
+            <h2 style="margin:0;font-size:22px">You</h2>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="cname">Your name <span class="req">*</span></label>
+                <input class="input" id="cname" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label class="label" for="cemail">Work email <span class="req">*</span></label>
+                <input class="input" id="cemail" type="email" placeholder="you@company.com" required>
+                <span class="hint">Must match the company domain. Login is by magic link.</span>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="company">Company <span class="req">*</span></label>
+                <input class="input" id="company" type="text" placeholder="Company name" required>
+              </div>
+              <div class="field">
+                <label class="label" for="site">Company website <span class="req">*</span></label>
+                <input class="input" id="site" type="url" placeholder="https://" required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="role-you">Your role</label>
+              <input class="input" id="role-you" type="text" placeholder="e.g. Head of Marketing, Founder, Recruiter">
+            </div>
+          </section>
+
+          <section class="section" style="border-color:#f6c2c4;background:#fffafa">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">The role</h2>
+              <span class="hint">Location and pay range are required. Candidates filter on both, and so does the curator.</span>
+            </div>
+            <div class="field">
+              <span class="label">Roles you're hiring for <span class="req">*</span></span>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked> Developer advocate</label>
+                <label class="check"><input type="checkbox"> DevRel engineer</label>
+                <label class="check"><input type="checkbox"> DX engineer</label>
+                <label class="check"><input type="checkbox"> Community</label>
+                <label class="check"><input type="checkbox"> Docs and education</label>
+                <label class="check"><input type="checkbox"> DevRel lead or head</label>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Location <span class="req">*</span></span>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked> SF in-person</label>
+                <label class="check"><input type="checkbox"> NYC in-person</label>
+                <label class="check"><input type="checkbox"> Other city in-person</label>
+                <label class="check"><input type="checkbox"> Hybrid</label>
+                <label class="check"><input type="checkbox"> Remote</label>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="seniority">Seniority <span class="req">*</span></label>
+                <select class="input" id="seniority" required>
+                  <option>Early</option><option>Mid</option><option selected>Senior</option><option>Staff or principal</option><option>Lead or head</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="paymin">Base salary range (USD) <span class="req">*</span></label>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <input class="input" id="paymin" type="text" placeholder="170,000" required>
+                  <span style="color:#5c5a58">to</span>
+                  <input class="input" id="paymax" type="text" placeholder="230,000" aria-label="Maximum base salary" required>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="joblink">Job link <span class="req">*</span></label>
+              <input class="input" id="joblink" type="url" placeholder="https://jobs.company.com/devrel" required>
+              <span class="hint">A public posting, or a doc the curator can read.</span>
+            </div>
+            <div class="field">
+              <label class="label" for="about">What DevRel looks like at your company</label>
+              <textarea class="input" id="about" placeholder="Team size, who the hire reports to, what success looks like in the first six months."></textarea>
+            </div>
+          </section>
+
+          <section class="section" style="background:#141414;border-color:#141414;color:#ffffff">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <label style="display:flex;gap:14px;align-items:flex-start;cursor:pointer">
+                <input type="checkbox" required style="width:22px;height:22px;accent-color:#d6232a;margin:2px 0 0;flex-shrink:0">
+                <span style="font-size:15px;line-height:1.5">We're a hiring company, not an agency or recruiter, and this is a real open role. <span class="req">*</span></span>
+              </label>
+              <label style="display:flex;gap:14px;align-items:flex-start;cursor:pointer">
+                <input type="checkbox" required style="width:22px;height:22px;accent-color:#d6232a;margin:2px 0 0;flex-shrink:0">
+                <span style="font-size:15px;line-height:1.5">We won't export, scrape or share profile data outside the directory. <span class="req">*</span></span>
+              </label>
+            </div>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+              <button type="submit" class="btn btn-red" style="height:56px;padding:0 32px">Request access</button>
+              <span style="font-size:14px;color:#bdb8b4">Answered within a day.</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side">
+          <span class="mono" style="color:#f6c2c4">What you get</span>
+          <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5">
+            <li>A gated directory of vetted DevRel people, newest first.</li>
+            <li>Filters for location, role type, seniority, focus area and availability.</li>
+            <li>Intro requests: pick a role, write a note, the candidate says yes or no.</li>
+            <li>On accept, one email introduces both sides.</li>
+          </ul>
+          <div style="border-top:1px solid #3a3836;padding-top:20px;display:flex;flex-direction:column;gap:8px">
+            <strong style="font-size:14px">The rules</strong>
+            <span style="font-size:13px;line-height:1.5;color:#bdb8b4">Each company has a cap on open intro requests. Unanswered requests expire after a week. No contact details are shown until an intro is accepted. No bulk export.</span>
+          </div>
+        </aside>
+      </form>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>
