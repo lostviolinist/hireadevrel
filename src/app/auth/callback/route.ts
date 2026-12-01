@@ -13,7 +13,10 @@ export async function GET(request: NextRequest) {
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error || !data.user?.email) return NextResponse.redirect(new URL("/login?error=link", url.origin));
+  if (error || !data.user?.email) {
+    console.error("[auth/callback] exchange failed:", error?.message ?? "no user email");
+    return NextResponse.redirect(new URL("/login?error=link", url.origin));
+  }
 
   const email = data.user.email.toLowerCase();
   const admin = createAdminClient();
