@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire a DevRel — curator review queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141414;background:#faf7f6;-webkit-font-smoothing:antialiased}
+a{color:#d6232a}a:hover{color:#b01c22}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.navlink{color:#141414;text-decoration:none;font-weight:500;font-size:15px;padding:6px 0;border-bottom:2px solid transparent}.navlink:hover{color:#d6232a}
+.navlink.on{border-bottom-color:#d6232a}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:8px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box;cursor:pointer;border:2px solid transparent;font-family:Inter,sans-serif}
+.btn-dark{background:#141414;color:#ffffff;border-color:#141414}.btn-dark:hover{background:#2a2826;border-color:#2a2826}
+.btn-outline{background:#ffffff;color:#141414;border-color:#cfcac7}.btn-outline:hover{border-color:#141414}
+.btn-red-o{background:#ffffff;color:#d6232a;border-color:#d6232a}.btn-red-o:hover{background:#fdecec}
+.pill{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;border:1px solid #e6e3e1;font-size:12px;font-weight:500;color:#141414;background:#ffffff;white-space:nowrap}
+.pill-red{background:#fdecec;border-color:#f6c2c4;color:#b01c22}
+.pill-dark{background:#141414;border-color:#141414;color:#ffffff}
+.pill-grey{color:#5c5a58}
+.pill-dash{border-style:dashed}
+.panel{background:#ffffff;border:1px solid #e6e3e1;border-radius:12px;box-sizing:border-box}
+.item{display:flex;gap:14px;align-items:center;width:100%;padding:16px 18px;border:none;border-bottom:1px solid #e6e3e1;background:#ffffff;font-family:Inter,sans-serif;text-align:left;cursor:pointer;box-sizing:border-box;color:#141414}
+.item:hover{background:#faf7f6}
+.item.on{background:#fdecec}
+.item:last-child{border-bottom:none}
+.tab{height:36px;padding:0 14px;border-radius:999px;border:1px solid #e6e3e1;background:#ffffff;font-family:Inter,sans-serif;font-size:14px;font-weight:500;cursor:pointer;color:#141414}
+.tab.on{background:#141414;border-color:#141414;color:#ffffff}
+.tagbtn{height:34px;padding:0 12px;border-radius:999px;border:1px solid #cfcac7;background:#ffffff;font-family:Inter,sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:#141414}
+.tagbtn.on{background:#fdecec;border-color:#d6232a;color:#b01c22}
+.link{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e6e3e1;border-radius:8px;text-decoration:none;color:#141414;font-size:14px;background:#ffffff}
+.link:hover{border-color:#141414;color:#141414}
+.input{border:1px solid #cfcac7;border-radius:8px;padding:12px 14px;font-size:14px;font-family:Inter,sans-serif;color:#141414;background:#ffffff;box-sizing:border-box;width:100%;min-height:90px;resize:vertical;line-height:1.5}
+.input:focus{outline:2px solid #d6232a;outline-offset:1px;border-color:#d6232a}
+.layout{display:grid;grid-template-columns:380px minmax(0, 1fr);gap:24px;align-items:start}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e6e3e1;font-size:14px;flex-wrap:wrap}
+.kv:last-child{border-bottom:none}
+.stat{display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:#ffffff;border:1px solid #e6e3e1;border-radius:10px;min-width:120px}
+@media (max-width: 960px){.layout{grid-template-columns:repeat(1, minmax(0, 1fr))}.hide-m{display:none}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;min-height:100%">
+
+  <header style="border-bottom:1px solid #e6e3e1;background:#ffffff">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;height:72px">
+      <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap">
+        <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414">
+          <span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#d6232a;position:relative"><span style="position:absolute;left:8px;top:8px;width:12px;height:12px;background:#ffffff;border-radius:2px"></span></span>
+          <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em">hire a devrel</span>
+          <span class="mono" style="color:#d6232a;margin-left:4px">Curator</span>
+        </a>
+        <nav style="display:flex;align-items:center;gap:24px">
+          <a class="navlink on" href="ReviewQueue.dc.html">Review queue</a>
+          <a class="navlink" href="AdminIntros.dc.html">Intro requests</a>
+          <a class="navlink hide-m" href="Directory.dc.html">Directory</a>
+        </nav>
+      </div>
+      <span style="width:36px;height:36px;border-radius:50%;background:#d6232a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">J</span>
+    </div>
+  </header>
+
+  <main style="padding:40px 0 80px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:28px">
+
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <span class="mono" style="color:#d6232a">Review queue</span>
+          <h1 style="margin:0;font-size:40px;line-height:1.05">Applications</h1>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <div class="stat"><span class="mono" style="color:#5c5a58">Pending</span><strong style="font-size:26px;font-family:'Space Grotesk',sans-serif">{{pendingN}}</strong></div>
+          <div class="stat"><span class="mono" style="color:#5c5a58">Approved</span><strong style="font-size:26px;font-family:'Space Grotesk',sans-serif">{{approvedN}}</strong></div>
+          <div class="stat"><span class="mono" style="color:#5c5a58">Waitlist</span><strong style="font-size:26px;font-family:'Space Grotesk',sans-serif">{{waitN}}</strong></div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="tab on">Candidates</button>
+        <button type="button" class="tab">Companies <span style="opacity:0.7">· 4</span></button>
+        <span style="width:1px;height:24px;background:#e6e3e1;margin:0 8px"></span>
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+
+      <div class="layout">
+        <!-- Queue list -->
+        <div class="panel" style="overflow:hidden">
+          <sc-for list="{{list}}" as="a" hint-placeholder-count="6">
+            <button type="button" class="{{a.cls}}" onClick="{{a.pick}}">
+              <span style="width:40px;height:40px;border-radius:50%;background:#fdecec;color:#b01c22;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;flex-shrink:0">{{a.initials}}</span>
+              <span style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:0">
+                <span style="display:flex;justify-content:space-between;gap:8px;align-items:center"><strong style="font-size:15px">{{a.name}}</strong><span class="{{a.statusCls}}">{{a.status}}</span></span>
+                <span style="font-size:13px;color:#5c5a58;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{a.headline}}</span>
+                <span style="font-size:12px;color:#5c5a58">{{a.loc}} · {{a.when}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+
+        <!-- Detail -->
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+          <div class="panel" style="padding:28px;display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                  <h2 style="margin:0;font-size:28px">{{sel.name}}</h2>
+                  <span class="{{sel.statusCls}}">{{sel.status}}</span>
+                </div>
+                <span style="font-size:16px">{{sel.headline}}</span>
+                <span style="font-size:14px;color:#5c5a58">{{sel.company}} · {{sel.city}} · applied {{sel.when}}</span>
+              </div>
+              <a href="Profile.dc.html" class="btn btn-outline" style="height:40px;font-size:14px">Preview as company</a>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span class="pill">{{sel.loc}}</span>
+              <span class="pill">{{sel.seniority}}</span>
+              <span class="pill">{{sel.roles}}</span>
+              <span class="pill">{{sel.auth}}</span>
+              <span class="pill">{{sel.avail}}</span>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px">
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <span class="mono" style="color:#d6232a">Proof of work</span>
+                <a class="link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{sel.pow1}}</span></a>
+                <a class="link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{sel.pow2}}</span></a>
+                <a class="link" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-8H7v8M7 3v5h8"></path><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{sel.pow3}}</span></a>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <div class="kv"><span style="color:#5c5a58">Focus</span><span>{{sel.focus}}</span></div>
+                <div class="kv"><span style="color:#5c5a58">Pay range</span><span>{{sel.pay}}</span></div>
+                <div class="kv"><span style="color:#5c5a58">Socials</span><span style="display:flex;gap:10px"><a href="#">X</a><a href="#">LinkedIn</a><a href="#">GitHub</a></span></div>
+                <div class="kv"><span style="color:#5c5a58">Note to curator</span><span style="flex-basis:100%;color:#141414;line-height:1.5">{{sel.note}}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:28px;display:flex;flex-direction:column;gap:20px;border-color:#141414">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span class="mono" style="color:#d6232a">Curator tags</span>
+              <span style="font-size:13px;color:#5c5a58">Private. Companies never see tier.</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <span style="font-size:13px;font-weight:600;width:72px">Tier</span>
+                <sc-for list="{{tiers}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <span style="font-size:13px;font-weight:600;width:72px">Role type</span>
+                <button type="button" class="tagbtn on">Developer advocate</button><button type="button" class="tagbtn">DevRel engineer</button><button type="button" class="tagbtn">DX</button><button type="button" class="tagbtn">Community</button><button type="button" class="tagbtn">Docs</button><button type="button" class="tagbtn">Lead</button>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <span style="font-size:13px;font-weight:600;width:72px">Focus</span>
+                <button type="button" class="tagbtn on">AI and LLMs</button><button type="button" class="tagbtn on">Infra</button><button type="button" class="tagbtn">Databases</button><button type="button" class="tagbtn">Frontend</button><button type="button" class="tagbtn">Security</button><button type="button" class="tagbtn">Mobile</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="cnote" style="font-size:13px;font-weight:600">Private notes</label>
+              <textarea class="input" id="cnote" placeholder="Strong talks, Discord is real. Good fit for the two SF AI infra roles."></textarea>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn btn-dark" onClick="{{approve}}">Approve and email</button>
+              <button type="button" class="btn btn-outline" onClick="{{waitlist}}">Waitlist</button>
+              <button type="button" class="btn btn-red-o" onClick="{{decline}}">Decline</button>
+              <span style="font-size:13px;color:#5c5a58;margin-left:auto">Approval email goes out automatically.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      selected: 0,
+      tab: 'All',
+      tier: 'A',
+      status: ['Pending', 'Pending', 'Pending', 'Approved', 'Waitlist', 'Pending', 'Declined']
+    };
+  }
+  renderVals() {
+    const apps = [
+      { name: 'Priya N.', initials: 'PN', headline: 'Developer advocate, AI infra, 5 years', company: 'Senior developer advocate at [company]', city: 'San Francisco', loc: 'SF in-person, Hybrid', seniority: 'Senior', roles: 'Developer advocate, Lead', auth: 'US authorized', avail: 'Actively looking', focus: 'AI and LLMs, Infra', pay: '$180k to $230k', when: 'today', pow1: 'Talk: Serving LLMs at the edge (AI Engineer)', pow2: 'Repo: inference-playground, 2.1k stars', pow3: 'Post: Why your GPU bill is 3x what it should be', note: 'Happy to do a trial talk or content review. Can start January.' },
+      { name: 'Sam K.', initials: 'SK', headline: 'DX engineer, infra, 6 years', company: 'DX engineer at [company]', city: 'Austin', loc: 'Remote only, Hybrid', seniority: 'Senior', roles: 'DX engineer, DevRel engineer', auth: 'US authorized', avail: 'Actively looking', focus: 'Infra', pay: '$170k to $210k', when: 'today', pow1: 'Docs: onboarding rewrite for a 50k-dev platform', pow2: 'Repo: CLI, 900 stars', pow3: 'Talk: Developer onboarding that works (KubeCon)', note: 'Remote only, no exceptions.' },
+      { name: 'Dana W.', initials: 'DW', headline: 'Developer advocate, mobile, 3 years', company: 'Developer advocate at [company]', city: 'New York', loc: 'NYC in-person, Remote', seniority: 'Mid', roles: 'Developer advocate', auth: 'Needs sponsorship', avail: 'Actively looking', focus: 'Mobile', pay: '$140k to $170k', when: 'yesterday', pow1: 'YouTube channel, 25k subscribers', pow2: '40 conference talks (list)', pow3: 'Repo: sample apps', note: 'Visa transfer needed.' },
+      { name: 'Anika R.', initials: 'AR', headline: 'Docs and education, security, 7 years', company: 'Staff technical writer at [company]', city: 'San Francisco', loc: 'SF in-person', seniority: 'Senior', roles: 'Docs and education', auth: 'US authorized', avail: 'Open to offers', focus: 'Security', pay: '$190k to $240k', when: '2 days ago', pow1: 'Course: auth fundamentals, 30k students', pow2: 'Docs site (public)', pow3: 'Talk: Writing docs people read (Write the Docs)', note: '' },
+      { name: 'Chris B.', initials: 'CB', headline: 'Community, databases, 5 years', company: 'Community manager at [company]', city: 'Denver', loc: 'Other city, Remote', seniority: 'Mid', roles: 'Community', auth: 'US authorized', avail: 'Open to offers', focus: 'Databases', pay: '$130k to $160k', when: '3 days ago', pow1: 'User conference, 1,200 attendees', pow2: 'Ambassadors program (public page)', pow3: 'Newsletter, 8k subscribers', note: 'Waiting for a remote community role.' },
+      { name: 'Leo M.', initials: 'LM', headline: 'Head of DevRel, AI, 10 years', company: 'Head of DevRel at [company]', city: 'Seattle', loc: 'Hybrid, Remote', seniority: 'Lead or head', roles: 'DevRel lead or head', auth: 'US authorized', avail: 'Open to offers', focus: 'AI and LLMs', pay: '$240k to $300k', when: '3 days ago', pow1: 'Team: built DevRel from 1 to 8, twice', pow2: 'Talk: Measuring DevRel (DevRelCon)', pow3: 'Blog on DevRel strategy', note: 'Quiet search.' },
+      { name: 'T. Q.', initials: 'TQ', headline: 'Growth marketer, 2 years', company: 'Marketer at [company]', city: 'Remote', loc: 'Remote', seniority: 'Early', roles: 'Developer advocate', auth: 'US authorized', avail: 'Actively looking', focus: 'Frontend', pay: '', when: 'last week', pow1: 'LinkedIn posts', pow2: '(none)', pow3: '(none)', note: '' }
+    ];
+    const st = this.state.status;
+    const cls = (s) => 'pill ' + (s === 'Approved' ? 'pill-dark' : s === 'Pending' ? 'pill-red' : s === 'Waitlist' ? 'pill-dash' : 'pill-grey');
+    const tab = this.state.tab;
+    const tabNames = ['All', 'Pending', 'Approved', 'Waitlist'];
+    const list = apps.map((a, i) => ({ ...a, i, status: st[i], statusCls: cls(st[i]), cls: 'item' + (this.state.selected === i ? ' on' : ''), pick: () => this.setState({ selected: i }) }))
+      .filter((a) => tab === 'All' || a.status === tab);
+    const i = this.state.selected;
+    const sel = { ...apps[i], status: st[i], statusCls: cls(st[i]) };
+    const setStatus = (s) => { const next = st.slice(); next[i] = s; this.setState({ status: next }); };
+    return {
+      list, sel,
+      pendingN: st.filter((s) => s === 'Pending').length,
+      approvedN: st.filter((s) => s === 'Approved').length,
+      waitN: st.filter((s) => s === 'Waitlist').length,
+      tabs: tabNames.map((t) => ({ label: t, cls: 'tab' + (tab === t ? ' on' : ''), pick: () => this.setState({ tab: t }) })),
+      tiers: ['A', 'B', 'C'].map((t) => ({ label: 'Tier ' + t, cls: 'tagbtn' + (this.state.tier === t ? ' on' : ''), pick: () => this.setState({ tier: t }) })),
+      approve: () => setStatus('Approved'),
+      waitlist: () => setStatus('Waitlist'),
+      decline: () => setStatus('Declined')
+    };
+  }
+}
+</script>
+</body>
+</html>
