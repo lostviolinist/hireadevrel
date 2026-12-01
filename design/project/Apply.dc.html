@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hire a DevRel — candidate application</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#141414;background:#ffffff;-webkit-font-smoothing:antialiased}
+a{color:#d6232a}a:hover{color:#b01c22}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-0.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box;cursor:pointer;border:2px solid transparent;font-family:Inter,sans-serif}
+.btn-red{background:#d6232a;color:#ffffff;border-color:#d6232a}.btn-red:hover{background:#b01c22;border-color:#b01c22;color:#ffffff}
+.btn-sm{height:40px;padding:0 16px;font-size:14px}
+.navlink{color:#141414;text-decoration:none;font-weight:500;font-size:15px}.navlink:hover{color:#d6232a}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.label{font-size:14px;font-weight:600;color:#141414}
+.hint{font-size:13px;color:#5c5a58;line-height:1.45}
+.input{height:48px;border:1px solid #cfcac7;border-radius:8px;padding:0 14px;font-size:15px;font-family:Inter,sans-serif;color:#141414;background:#ffffff;box-sizing:border-box;width:100%}
+.input:focus{outline:2px solid #d6232a;outline-offset:1px;border-color:#d6232a}
+textarea.input{height:auto;min-height:110px;padding:12px 14px;resize:vertical;line-height:1.5}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#141414 50%),linear-gradient(135deg,#141414 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.req{color:#d6232a}
+.section{display:flex;flex-direction:column;gap:24px;padding:36px;border:1px solid #e6e3e1;border-radius:12px;background:#ffffff}
+.two{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:20px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.check{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid #cfcac7;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;background:#ffffff}
+.check input{width:16px;height:16px;accent-color:#d6232a;margin:0}
+.side{display:flex;flex-direction:column;gap:16px;padding:28px;border-radius:12px;background:#faf7f6;border:1px solid #e6e3e1}
+.layout{display:grid;grid-template-columns:minmax(0, 1fr) 320px;gap:40px;align-items:start}
+@media (max-width: 900px){.two{grid-template-columns:repeat(1, minmax(0, 1fr))}.layout{grid-template-columns:repeat(1, minmax(0, 1fr))}.hide-m{display:none}}
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;min-height:100%;background:#ffffff">
+
+  <header style="border-bottom:1px solid #e6e3e1;background:#ffffff">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;height:72px">
+      <a href="Main.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#141414">
+        <span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:#d6232a;position:relative"><span style="position:absolute;left:8px;top:8px;width:12px;height:12px;background:#ffffff;border-radius:2px"></span></span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;letter-spacing:-0.02em">hire a devrel</span>
+      </a>
+      <nav style="display:flex;align-items:center;gap:28px">
+        <a class="navlink hide-m" href="CompanyAccess.dc.html">For companies</a>
+        <a class="navlink" href="CandidateDashboard.dc.html">Log in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="padding:64px 0 96px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:720px">
+        <span class="mono" style="color:#d6232a">Candidate application</span>
+        <h1 style="margin:0;font-size:48px;line-height:1.05">Apply once. Get discovered.</h1>
+        <p style="margin:0;color:#5c5a58;font-size:17px;line-height:1.55">One form. A curator reviews it within a few days. If approved, your profile is shown only to approved hiring companies, and every intro needs your yes.</p>
+      </div>
+
+      <form class="layout" action="#" onSubmit="{{ submit }}">
+        <div style="display:flex;flex-direction:column;gap:24px;min-width:0">
+
+          <!-- Basics -->
+          <section class="section">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">Basics</h2>
+              <span class="hint">Companies see everything here unless you turn on anonymous mode later.</span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="name">Full name <span class="req">*</span></label>
+                <input class="input" id="name" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label class="label" for="email">Email <span class="req">*</span></label>
+                <input class="input" id="email" type="email" placeholder="you@example.com" required>
+                <span class="hint">Only used to log in and for intros. Never shown.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="headline">Headline <span class="req">*</span></label>
+              <input class="input" id="headline" type="text" placeholder="Developer advocate, AI infra, 5 years" required>
+              <span class="hint">One line. Role, area, years.</span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="company">Current company <span class="req">*</span></label>
+                <input class="input" id="company" type="text" placeholder="Company" required>
+              </div>
+              <div class="field">
+                <label class="label" for="title">Current title <span class="req">*</span></label>
+                <input class="input" id="title" type="text" placeholder="Title" required>
+              </div>
+            </div>
+          </section>
+
+          <!-- What you want -->
+          <section class="section">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">What you're looking for</h2>
+            </div>
+            <div class="field">
+              <span class="label">Roles wanted <span class="req">*</span></span>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked> Developer advocate</label>
+                <label class="check"><input type="checkbox"> DevRel engineer</label>
+                <label class="check"><input type="checkbox"> DX engineer</label>
+                <label class="check"><input type="checkbox"> Community</label>
+                <label class="check"><input type="checkbox"> Docs and education</label>
+                <label class="check"><input type="checkbox"> DevRel lead or head</label>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="seniority">Seniority <span class="req">*</span></label>
+                <select class="input" id="seniority" required>
+                  <option>Early</option><option>Mid</option><option selected>Senior</option><option>Staff or principal</option><option>Lead or head</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="label" for="availability">Availability <span class="req">*</span></label>
+                <select class="input" id="availability" required>
+                  <option selected>Actively looking</option><option>Open to offers</option><option>Not right now</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <span class="label">Focus areas <span class="req">*</span></span>
+              <div class="checks">
+                <label class="check"><input type="checkbox" checked> AI and LLMs</label>
+                <label class="check"><input type="checkbox"> Infra</label>
+                <label class="check"><input type="checkbox"> Databases</label>
+                <label class="check"><input type="checkbox"> Frontend</label>
+                <label class="check"><input type="checkbox"> Security</label>
+                <label class="check"><input type="checkbox"> Mobile</label>
+                <label class="check"><input type="checkbox"> Other</label>
+              </div>
+            </div>
+          </section>
+
+          <!-- Location -->
+          <section class="section" style="border-color:#f6c2c4;background:#fffafa">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">Where you'll work</h2>
+              <span class="hint">Required. This is the first thing companies filter on. Pick every option you'd genuinely take.</span>
+            </div>
+            <div class="field">
+              <span class="label">Location intent <span class="req">*</span></span>
+              <div class="checks">
+                <label class="check"><input type="checkbox"> SF in-person</label>
+                <label class="check"><input type="checkbox"> NYC in-person</label>
+                <label class="check"><input type="checkbox"> Other city in-person</label>
+                <label class="check"><input type="checkbox" checked> Hybrid</label>
+                <label class="check"><input type="checkbox" checked> Remote only</label>
+              </div>
+              <label class="check" style="align-self:flex-start"><input type="checkbox"> Open to relocating</label>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="city">Current city <span class="req">*</span></label>
+                <input class="input" id="city" type="text" placeholder="San Francisco" required>
+              </div>
+              <div class="field">
+                <label class="label" for="auth">Work authorization <span class="req">*</span></label>
+                <select class="input" id="auth" required>
+                  <option selected>Authorized to work in the US</option><option>Needs sponsorship</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Proof of work -->
+          <section class="section">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">Proof of work</h2>
+              <span class="hint">At least three links. Talks, videos, posts, repos or demos, communities you run, docs you wrote. This is what gets you approved.</span>
+            </div>
+            <div class="field">
+              <label class="label" for="pow1">Link 1 <span class="req">*</span></label>
+              <input class="input" id="pow1" type="url" placeholder="https://youtube.com/watch?v=…" required>
+            </div>
+            <div class="field">
+              <label class="label" for="pow2">Link 2 <span class="req">*</span></label>
+              <input class="input" id="pow2" type="url" placeholder="https://github.com/…" required>
+            </div>
+            <div class="field">
+              <label class="label" for="pow3">Link 3 <span class="req">*</span></label>
+              <input class="input" id="pow3" type="url" placeholder="https://…" required>
+            </div>
+            <button type="button" class="btn btn-sm" style="align-self:flex-start;background:#ffffff;color:#d6232a;border:1px dashed #d6232a">+ Add another link</button>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="x">X</label>
+                <input class="input" id="x" type="text" placeholder="@handle">
+              </div>
+              <div class="field">
+                <label class="label" for="linkedin">LinkedIn</label>
+                <input class="input" id="linkedin" type="url" placeholder="linkedin.com/in/…">
+              </div>
+              <div class="field">
+                <label class="label" for="github">GitHub</label>
+                <input class="input" id="github" type="text" placeholder="github.com/…">
+              </div>
+              <div class="field">
+                <label class="label" for="youtube">YouTube</label>
+                <input class="input" id="youtube" type="url" placeholder="youtube.com/@…">
+              </div>
+            </div>
+          </section>
+
+          <!-- Optional -->
+          <section class="section">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <h2 style="margin:0;font-size:22px">Optional</h2>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label class="label" for="paymin">Base salary range (USD)</label>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <input class="input" id="paymin" type="text" placeholder="160,000">
+                  <span style="color:#5c5a58">to</span>
+                  <input class="input" id="paymax" type="text" placeholder="220,000" aria-label="Maximum base salary">
+                </div>
+                <span class="hint">Shown to companies as a range.</span>
+              </div>
+              <div class="field">
+                <label class="label" for="start">Earliest start date</label>
+                <input class="input" id="start" type="text" placeholder="e.g. January 2027">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="note">Note to curator</label>
+              <textarea class="input" id="note" placeholder="Private context, references, anything that helps the review. Companies never see this."></textarea>
+            </div>
+          </section>
+
+          <!-- Consent + submit -->
+          <section class="section" style="background:#141414;border-color:#141414;color:#ffffff">
+            <label style="display:flex;gap:14px;align-items:flex-start;cursor:pointer">
+              <input type="checkbox" required style="width:22px;height:22px;accent-color:#d6232a;margin:2px 0 0;flex-shrink:0">
+              <span style="font-size:15px;line-height:1.5">I consent to my profile being shown to approved hiring companies. I can pause, go anonymous or delete it at any time. <span class="req">*</span></span>
+            </label>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+              <button type="submit" class="btn btn-red" style="height:56px;padding:0 32px">Submit application</button>
+              <span style="font-size:14px;color:#bdb8b4">You'll get a magic link by email to edit later.</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="side">
+          <span class="mono" style="color:#d6232a">What happens next</span>
+          <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.5">
+            <li>A curator reads your proof of work. Usually within a few days.</li>
+            <li>You get an email: approved, waitlisted, or not this time.</li>
+            <li>Approved profiles appear in the gated directory. Only approved companies can browse.</li>
+            <li>Companies request intros. You accept or decline from your inbox.</li>
+          </ol>
+          <div style="border-top:1px solid #e6e3e1;padding-top:16px;display:flex;flex-direction:column;gap:8px">
+            <strong style="font-size:14px">The bar</strong>
+            <span class="hint">Public DevRel-type work: talks, content, docs, demos or a community you ran. Engineers with a track record of talks or content count too.</span>
+          </div>
+        </aside>
+      </form>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); }
+    };
+  }
+}
+</script>
+</body>
+</html>
