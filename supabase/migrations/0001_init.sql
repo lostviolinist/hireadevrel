@@ -220,3 +220,61 @@ language sql stable security definer set search_path = public as $$
     (select count(*) from public.companies where status = 'approved');
 $$;
 grant execute on function public.public_counts() to anon, authenticated;
+
+-- Column guards. RLS says who may update a row; these say which columns a signed-in
+-- (non-curator) person may change. The service role carries no 'authenticated' claim, so
+-- server-side writes are unaffected.
+create or replace function public.is_end_user() returns boolean
+language sql stable as $$
+  select coalesce(auth.jwt() ->> 'role', '') = 'authenticated' and not public.is_curator();
+$$;
+
+create or replace function public.guard_candidate_update() returns trigger
+language plpgsql as $$
+begin
+  if public.is_end_user() then
+    new.status := old.status;
+    new.tier := old.tier;
+    new.curator_tags := old.curator_tags;
+    new.curator_notes := old.curator_notes;
+    new.approved_at := old.approved_at;
+    new.user_id := old.user_id;
+    new.email := old.email;
+    new.consent := old.consent;
+    new.created_at := old.created_at;
+  end if;
+  return new;
+end $$;
+create trigger candidates_guard before update on public.candidates
+  for each row execute function public.guard_candidate_update();
+
+create or replace function public.guard_intro_update() returns trigger
+language plpgsql as $$
+begin
+  if public.is_end_user() then
+    if old.status <> 'pending' or new.status not in ('accepted', 'declined') then
+      raise exception 'This intro request can no longer be answered';
+    end if;
+    -- Only the answer may change.
+    new.company_id := old.company_id;
+    new.company_user_id := old.company_user_id;
+    new.candidate_id := old.candidate_id;
+    new.role := old.role;
+    new.note := old.note;
+    new.token := old.token;
+    new.expires_at := old.expires_at;
+    new.created_at := old.created_at;
+    new.answered_at := now();
+  end if;
+  return new;
+end $$;
+create trigger intro_requests_guard before update on public.intro_requests
+  for each row execute function public.guard_intro_update();
+
+-- Explicit grants (Supabase's default privileges normally cover these; stated here so the
+-- intent is in the file). RLS still decides which rows each role can touch.
+grant usage on schema public to anon, authenticated;
+grant select, update, delete on public.candidates to authenticated;
+grant select on public.companies, public.company_users, public.curators to authenticated;
+grant select, update on public.intro_requests to authenticated;
+revoke all on public.candidates, public.companies, public.company_users, public.curators, public.intro_requests from anon;
