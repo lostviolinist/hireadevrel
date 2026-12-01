@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createAdminClient, createClient } from "@/lib/supabase/server";
+import { one } from "@/lib/format";
 
 /** Magic link lands here. Exchanges the code, links the user's rows, and sends them home. */
 export async function GET(request: NextRequest) {
@@ -28,7 +29,7 @@ export async function GET(request: NextRequest) {
       admin.from("candidates").select("id").eq("email", email).maybeSingle(),
       admin.from("company_users").select("company_id, companies(status)").eq("email", email).maybeSingle(),
     ]);
-    const co = (cu?.companies ?? null) as { status: string } | null;
+    const co = one<{ status: string }>(cu?.companies);
     dest = cur ? "/curator" : cu ? (co?.status === "approved" ? "/directory" : "/company") : cand ? "/me" : "/";
   }
   return NextResponse.redirect(new URL(dest, url.origin));

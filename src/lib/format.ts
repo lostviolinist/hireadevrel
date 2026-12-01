@@ -55,3 +55,9 @@ export function normalizeUrl(v: FormDataEntryValue | null): string {
   if (!s) return "";
   return /^https?:\/\//i.test(s) ? s : "https://" + s;
 }
+
+/** An embedded relation from Supabase comes back as an object or a one-item array. */
+export function one<T>(v: unknown): T | null {
+  if (Array.isArray(v)) return (v[0] as T) ?? null;
+  return (v as T) ?? null;
+}

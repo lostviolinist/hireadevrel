@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { one } from "@/lib/format";
 
 export type Viewer = {
   userId: string;
@@ -26,7 +27,7 @@ export async function getViewer(): Promise<Viewer | null> {
       .maybeSingle(),
   ]);
 
-  const company = (cu.data?.companies ?? null) as { name: string; status: string } | null;
+  const company = one<{ name: string; status: string }>(cu.data?.companies);
   return {
     userId: user.id,
     email: user.email,

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /apply
+Allow: /companies
+Disallow: /directory
+Disallow: /me
+Disallow: /company
+Disallow: /curator
+Disallow: /intros
+Disallow: /auth
